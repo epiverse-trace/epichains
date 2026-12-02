@@ -2,6 +2,16 @@
 
 ## epichains (development version)
 
+### Bug fixes
+
+- Fixed a bug where
+  [`simulate_chains()`](https://epiverse-trace.github.io/epichains/dev/reference/simulate_chains.md)
+  and
+  [`simulate_chain_stats()`](https://epiverse-trace.github.io/epichains/dev/reference/simulate_chain_stats.md)
+  would error when `statistic` was not specified, even when it is not
+  required (e.g., when `stat_threshold = Inf`). The `statistic` argument
+  now correctly defaults to `"size"` when not specified.
+
 ## epichains 0.1.1.9000
 
 ### Package

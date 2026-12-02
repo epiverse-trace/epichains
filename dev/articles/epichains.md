@@ -576,14 +576,14 @@ We can plot individual chains in an `<epichains>` object using the
 package](https://www.repidemicsconsortium.org/epicontacts/).
 
 To do this, we first need to create an `<epicontacts>` object using the
-[`epicontacts::make_epicontacts()`](https://www.repidemicsconsortium.org/epicontacts/reference/make_epicontacts.html)
+[`epicontacts::make_epicontacts()`](https://rdrr.io/pkg/epicontacts/man/make_epicontacts.html)
 function, which requires a linelist and a contacts data.frame (See
 `?epicontacts::make_epicontacts()`).
 
 ### Some notes about interoperability between `<epicontacts>` and `<epichains>` objects
 
 - For the
-  [`epicontacts::make_epicontacts()`](https://www.repidemicsconsortium.org/epicontacts/reference/make_epicontacts.html)
+  [`epicontacts::make_epicontacts()`](https://rdrr.io/pkg/epicontacts/man/make_epicontacts.html)
   function to work:
 
   - the `linelist` and `contacts` data.frames must have a column named
@@ -593,7 +593,7 @@ function, which requires a linelist and a contacts data.frame (See
 - An `<epichains>` object contains multiple independent chains with
   their own unique infectee ids, so this does not work out of the box
   with
-  [`make_epicontacts()`](https://www.repidemicsconsortium.org/epicontacts/reference/make_epicontacts.html)
+  [`make_epicontacts()`](https://rdrr.io/pkg/epicontacts/man/make_epicontacts.html)
   unless you use a subset chain.
 
 - For now, we will have to select and visualise individual chains from
