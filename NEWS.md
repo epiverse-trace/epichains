@@ -3,6 +3,10 @@
 ## Bug fixes
 
 - Fixed a bug where `simulate_chains()` and `simulate_chain_stats()` would error when `statistic` was not specified, even when it is not required (e.g., when `stat_threshold = Inf`). The `statistic` argument now correctly defaults to `"size"` when not specified.
+- A bug was fixed where `summary()` on an `<epichains>` object, when a `tf`
+  cut-off removed every case of a chain, returned fewer values than chains,
+  misaligned with chain IDs, for `"size"`, and `-Inf` with a warning for
+  `"length"`. Such chains now have size and length 0.
 
 # epichains 0.1.1.9000
 

@@ -20,6 +20,9 @@ goes extinct.
 \item "length": the number of generations achieved by a chain before
 it goes extinct.
 }
+
+The summary has one element per simulated chain. A chain with no cases
+left after the \code{tf} cut-off has size and length 0.
 }
 \description{
 This calculates the chain statistic (size/length) for the simulated
