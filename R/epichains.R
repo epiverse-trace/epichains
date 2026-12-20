@@ -361,6 +361,9 @@ format.epichains_summary <- function(x, ...) {
 #' goes extinct.
 #' * "length": the number of generations achieved by a chain before
 #' it goes extinct.
+#'
+#' The summary has one element per simulated chain. A chain with no cases
+#' left after the `tf` cut-off has size and length 0.
 #' @author James M. Azam
 #' @export
 #' @examples
@@ -410,14 +413,16 @@ summary.epichains <- function(object, ...) {
   # Calculate the summary statistic based on the specified statistic type
   if (statistic == "size") {
     # size is the number of offspring produced by a chain before it goes
-    # extinct or is terminated.
-    chain_summaries <- as.numeric(table(object$chain))
+    # extinct or is terminated. Chains with no cases left after a `tf`
+    # cut-off have size 0.
+    chain_summaries <- as.numeric(tabulate(object$chain, nbins = n_chains))
   } else {
     # length is the number of generations reached by a chain before
-    # it goes extinct or is terminated.
+    # it goes extinct or is terminated. Chains with no cases left after a
+    # `tf` cut-off have length 0.
     for (i in seq_len(n_chains)) {
       chain_generations <- object[object$chain == i, "generation"]
-      chain_summaries[i] <- max(chain_generations)
+      chain_summaries[i] <- max(0L, chain_generations)
     }
   }
   # Get other required attributes from passed object

@@ -253,6 +253,33 @@ test_that("summary.epichains works as expected", {
   )
 })
 
+test_that("summary.epichains correctly handles chains removed by tf", {
+  # Chain 3 starts after the tf cut-off, so none of its cases are kept
+  set.seed(5)
+  chain_size_tree_sim <- simulate_chains_default(
+    n_chains = 5,
+    generation_time = function(n) rep(1, n),
+    t0 = c(0, 0, 9, 0, 0),
+    tf = 3
+  )
+  set.seed(5)
+  chain_length_tree_sim <- simulate_chains_default(
+    n_chains = 5,
+    statistic = "length",
+    generation_time = function(n) rep(1, n),
+    t0 = c(0, 0, 9, 0, 0),
+    tf = 3
+  )
+  chain_size_summary <- summary(chain_size_tree_sim)
+  expect_no_warning(
+    chain_length_summary <- summary(chain_length_tree_sim)
+  )
+  expect_length(chain_size_summary, 5)
+  expect_length(chain_length_summary, 5)
+  expect_identical(as.numeric(chain_size_summary), c(1, 3, 0, 1, 1))
+  expect_identical(as.numeric(chain_length_summary), c(1, 3, 0, 1, 1))
+})
+
 test_that("validate_epichains works", {
   set.seed(12)
   #' Simulate an outbreak from a susceptible population (pois)
