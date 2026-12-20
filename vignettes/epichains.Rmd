@@ -410,17 +410,22 @@ summary(simulate_chain_stats_eg)
 ```
 
 This summary is the same as the output of `simulate_chain_stats()` if the same
-inputs are used. `simulate_chain_stats()` is a more performant version of
+inputs and random seed are used, `tf` is left at its default (`Inf`), and
+`generation_time` is either not specified or draws no random numbers, as with
+the constant generation time used here. A finite `tf` drops cases infected
+after the cut-off, and a `generation_time` that draws random numbers (for
+example, from `rlnorm()` or `rgamma()`) changes the offspring drawn in later
+generations, so the two outputs then differ. `simulate_chain_stats()` is a more performant version of
 `simulate_chains()`, hence, you can use it instead, if you are only interested
 in the summary of the simulated chains without details about the infection
 tree.
 :::
 
-We can confirm if the two outputs are the same using `base::setequal()`, which
-checks if two objects are equal and returns `TRUE/FALSE`.
+We can confirm if the two outputs are the same using `base::identical()`,
+which checks if two objects are exactly equal and returns `TRUE/FALSE`.
 
 ```{r compare_sim_funcs, include=TRUE,echo=TRUE}
-setequal(
+identical(
   # summary of output from simulate_chains()
   summary(sim_chains),
   # results from simulate_chain_stats()

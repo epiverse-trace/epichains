@@ -4,6 +4,13 @@
 
 - Fixed a bug where `simulate_chains()` and `simulate_chain_stats()` would error when `statistic` was not specified, even when it is not required (e.g., when `stat_threshold = Inf`). The `statistic` argument now correctly defaults to `"size"` when not specified.
 
+## Documentation
+
+- The README and the getting-started vignette now state when `summary()` of a
+  `simulate_chains()` output matches `simulate_chain_stats()`: same inputs and
+  seed, `tf = Inf`, and a `generation_time` that draws no random numbers. The
+  vignette now checks this with `identical()` instead of `setequal()`.
+
 # epichains 0.1.1.9000
 
 ## Package

@@ -102,7 +102,12 @@ lengths.
 
 The objects returned by the `simulate_*()` functions can be summarised with
 `summary()`. Running `summary()` on the output of `simulate_chains()` will
-return the same output as `simulate_chain_stats()` using the same inputs.
+return the same output as `simulate_chain_stats()` using the same inputs and
+random seed, provided that `tf` is left at its default (`Inf`) and
+`generation_time` is either not specified or draws no random numbers (for
+example, a constant generation time). A finite `tf` drops cases infected after
+the cut-off, and a `generation_time` that draws random numbers changes the
+offspring drawn in later generations.
 
 Objects returned from `simulate_chains()` can be aggregated into a
 `<data.frame>` of cases per time or generation
