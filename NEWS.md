@@ -2,6 +2,7 @@
 
 ## Bug fixes
 
+- A bug was fixed where `likelihood()` raised an error when offspring distribution parameters were passed as named numeric vectors (for example `mu = param_vector["mu"]`).
 - Fixed a bug where `simulate_chains()` and `simulate_chain_stats()` would error when `statistic` was not specified, even when it is not required (e.g., when `stat_threshold = Inf`). The `statistic` argument now correctly defaults to `"size"` when not specified.
 
 # epichains 0.1.1.9000
