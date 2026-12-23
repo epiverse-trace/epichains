@@ -312,3 +312,120 @@ test_that("Warnings are thrown", {
     "`stat_threshold` specified but will be ignored."
   )
 })
+
+test_that("likelihood() accepts named vector parameters in ...", {
+  chains <- c(1, 1, 4, 7)
+  nbinom_pars <- c(mu = 0.6, size = 0.02)
+  expect_identical(
+    likelihood(
+      chains = chains,
+      statistic = "size",
+      offspring_dist = rnbinom,
+      mu = nbinom_pars["mu"],
+      size = nbinom_pars["size"]
+    ),
+    likelihood(
+      chains = chains,
+      statistic = "size",
+      offspring_dist = rnbinom,
+      mu = as.numeric(nbinom_pars["mu"]),
+      size = as.numeric(nbinom_pars["size"])
+    )
+  )
+  expect_identical(
+    likelihood(
+      chains,
+      "size",
+      rnbinom,
+      100,
+      1,
+      Inf,
+      TRUE,
+      1,
+      FALSE,
+      nbinom_pars
+    ),
+    likelihood(
+      chains = chains,
+      statistic = "size",
+      offspring_dist = rnbinom,
+      exclude = 1,
+      mu = 0.6,
+      size = 0.02
+    )
+  )
+
+  expect_identical(
+    likelihood(
+      chains,
+      "size",
+      rnbinom,
+      100,
+      1,
+      Inf,
+      TRUE,
+      1,
+      FALSE,
+      as.list(nbinom_pars)
+    ),
+    likelihood(
+      chains = chains,
+      statistic = "size",
+      offspring_dist = rnbinom,
+      exclude = 1,
+      mu = 0.6,
+      size = 0.02
+    )
+  )
+
+  pois_pars <- c(lambda = 0.5)
+  expect_identical(
+    likelihood(
+      chains = chains,
+      statistic = "length",
+      offspring_dist = rpois,
+      lambda = pois_pars["lambda"],
+      individual = TRUE
+    ),
+    likelihood(
+      chains = chains,
+      statistic = "length",
+      offspring_dist = rpois,
+      lambda = as.numeric(pois_pars["lambda"]),
+      individual = TRUE
+    )
+  )
+
+  binom_pars <- c(size = 1, prob = 0.5)
+  set.seed(12)
+  res_named <- likelihood(
+    chains = chains,
+    statistic = "length",
+    offspring_dist = rbinom,
+    size = binom_pars["size"],
+    prob = binom_pars["prob"]
+  )
+  set.seed(12)
+  res_numeric <- likelihood(
+    chains = chains,
+    statistic = "length",
+    offspring_dist = rbinom,
+    size = as.numeric(binom_pars["size"]),
+    prob = as.numeric(binom_pars["prob"])
+  )
+  expect_identical(res_named, res_numeric)
+
+  custom_dist <- function(n, probs) {
+    stopifnot(!is.null(names(probs)))
+    sample(c(0L, 1L), size = n, replace = TRUE, prob = probs)
+  }
+  set.seed(12)
+  expect_no_error(
+    likelihood(
+      chains = chains,
+      statistic = "size",
+      offspring_dist = custom_dist,
+      probs = c(a = 0.5, b = 0.5)
+    )
+  )
+})

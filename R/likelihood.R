@@ -229,7 +229,31 @@ likelihood <- function(chains, statistic = c("size", "length"), offspring_dist,
   dist_name <- substr(func_name, 2, nchar(func_name))
   ll_func <- paste(dist_name, statistic, "ll", sep = "_")
 
-  pars <- as.list(unlist(list(...))) ## converts vectors to lists
+  # Preserve named ... arguments intact to avoid unlist() name concatenation
+  # (e.g., mu.mu), while expanding unnamed named vectors or plain named lists.
+  dots <- list(...)
+  dot_names <- names(dots)
+  pars <- if (length(dots) == 0L) {
+    list()
+  } else {
+    unlist(
+      lapply(seq_along(dots), function(i) {
+        nm <- if (is.null(dot_names)) "" else dot_names[i]
+        val <- dots[[i]]
+        if (nzchar(nm)) {
+          out <- list(val)
+          names(out) <- nm
+          out
+        } else if ((is.atomic(val) || is.vector(val, "list")) &&
+          !is.null(names(val))) {
+          as.list(val)
+        } else {
+          list(val)
+        }
+      }),
+      recursive = FALSE
+    )
+  }
 
   ## calculate log-likelihoods
   possible_internal_func <- paste0(".", ll_func)
